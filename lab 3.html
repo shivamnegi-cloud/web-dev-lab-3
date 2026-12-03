@@ -1,0 +1,951 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>shivam.skills | Student Portfolio</title>
+
+<style>
+
+/* =================================
+   LAB 3 - MODERN CSS UPGRADES
+================================= */
+
+/* Relative sizing */
+html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+}
+
+section {
+    padding: 4.5rem 7%;
+}
+
+/* Responsive heading */
+.hero h1 {
+    font-size: clamp(2rem, 5vw, 3rem);
+}
+
+/* Smooth navigation */
+nav {
+    transition: background 0.3s ease;
+}
+
+nav a {
+    transition: color 0.3s ease;
+}
+
+/* Button hover animation */
+.btn {
+    transition: all 0.3s ease;
+}
+
+.btn:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 8px 18px rgba(13, 203, 177, 0.3);
+}
+
+/* Welcome cards hover */
+.card {
+    border-radius: 15px;
+    transition: all 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    background: white;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+}
+
+/* Skills hover */
+.skill-card {
+    transition: all 0.3s ease;
+}
+
+.skill-card:hover {
+    transform: translateY(-7px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.10);
+}
+
+/* Achievement hover */
+.achievement-card {
+    transition: all 0.3s ease;
+}
+
+.achievement-card:hover {
+    transform: translateX(8px);
+}
+
+/* Contact form focus */
+.contact-form input,
+.contact-form textarea {
+    transition: all 0.3s ease;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: #10bda9;
+    box-shadow: 0 0 8px rgba(16,189,169,0.3);
+}
+
+/* Hero animation */
+.hero-content {
+    animation: slideIn 1s ease both;
+}
+
+.profile {
+    animation: float 3s ease-in-out infinite;
+}
+
+/* Project card animation */
+.project-card {
+    animation: fadeUp 1s ease both;
+}
+
+/* Keyframes */
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateX(-40px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* Tablet and mobile */
+@media (max-width: 768px) {
+    section {
+        padding: 3rem 5%;
+    }
+
+    .hero {
+        padding: 3rem 5%;
+    }
+}
+
+/* Small mobile */
+@media (max-width: 480px) {
+    nav {
+        padding: 1rem 4%;
+    }
+
+    nav ul {
+        gap: 0.6rem;
+    }
+
+    nav a {
+        font-size: 0.75rem;
+    }
+
+    .hero h1 {
+        font-size: 2rem;
+    }
+
+    .section-title {
+        font-size: 1.6rem;
+    }
+
+    .profile {
+        width: 11rem;
+        height: 11rem;
+    }
+
+    .btn {
+        padding: 0.7rem 1rem;
+    }
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f5f5ec;
+    color: #111827;
+}
+
+/* NAVBAR */
+nav {
+    background: #080b16;
+    padding: 25px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    color: #43e6c5;
+    font-size: 27px;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    gap: 22px;
+    list-style: none;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+nav a:hover {
+    color: #43e6c5;
+}
+
+/* HOME */
+.hero {
+    min-height: 520px;
+    padding: 80px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: radial-gradient(circle at 55% 80%,
+        #168ce9, #063d91 65%, #080b16);
+    color: white;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.hello {
+    color: #43e6c5;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero h1 span {
+    color: #43e6c5;
+}
+
+.hero p {
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 14px 22px;
+    background: #0dcbb1;
+    color: #063b3b;
+    text-decoration: none;
+    border-radius: 9px;
+    font-weight: bold;
+    margin: 5px;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background: #43e6c5;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid #43e6c5;
+    color: white;
+}
+
+/* PROFILE */
+.profile {
+    width: 230px;
+    height: 230px;
+    background: #eaffef;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 100px;
+    position: relative;
+    margin-right: 8%;
+}
+.profile img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+
+.tag {
+    position: absolute;
+    bottom: 5px;
+    right: -20px;
+    background: #ffd23f;
+    color: #555;
+    padding: 12px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+/* COMMON SECTIONS */
+section {
+    padding: 75px 7%;
+}
+
+.section-title {
+    font-size: 34px;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #64748b;
+    margin-bottom: 55px;
+    line-height: 1.6;
+}
+
+/* WELCOME */
+.welcome {
+    background: #f5f5ec;
+}
+
+.welcome-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 40px;
+}
+
+.card {
+    padding: 15px;
+}
+
+.card-icon {
+    font-size: 38px;
+    margin-bottom: 20px;
+}
+
+.card h3 {
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.card p {
+    color: #64748b;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+/* ABOUT */
+.about {
+    background: white;
+}
+
+.about-box {
+    background: #f5f5ec;
+    padding: 30px;
+    border-radius: 15px;
+    line-height: 1.8;
+    color: #52647d;
+}
+
+.about-box h3 {
+    color: #111827;
+    margin: 20px 0 10px;
+}
+
+.about-box ul {
+    padding-left: 25px;
+}
+
+/* SKILLS */
+.skills {
+    background: #f5f5ec;
+}
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.skill-card {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.skill-card h3 {
+    margin-bottom: 12px;
+}
+
+.skill-card p {
+    color: #64748b;
+    margin-bottom: 15px;
+}
+
+.progress {
+    height: 10px;
+    background: #dce3e8;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress span {
+    display: block;
+    height: 100%;
+    background: #10bda9;
+    border-radius: 20px;
+}
+
+/* PROJECTS */
+.projects {
+    background: white;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: #f5f5ec;
+    padding: 30px;
+    border-radius: 15px;
+    transition: 0.3s;
+}
+
+.project-card:hover {
+    transform: translateY(-5px);
+}
+
+.project-icon {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.project-card h3 {
+    margin: 15px 0;
+}
+
+.project-card p {
+    color: #64748b;
+    line-height: 1.7;
+}
+
+.project-number {
+    color: #0aab9c;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.tags {
+    margin-top: 20px;
+}
+
+.tags span {
+    display: inline-block;
+    background: #d5f5ed;
+    color: #087d70;
+    padding: 7px 12px;
+    border-radius: 5px;
+    font-size: 13px;
+    margin: 3px;
+}
+
+/* ACHIEVEMENTS */
+.achievements {
+    background: #f5f5ec;
+}
+
+.achievement-card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 12px;
+    border-left: 5px solid #10bda9;
+}
+
+.achievement-card h3 {
+    margin-bottom: 10px;
+}
+
+.achievement-card p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+.milestone {
+    color: #0b9c8e;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+/* CONTACT */
+.contact {
+    background: white;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+}
+
+.contact-info,
+.contact-form {
+    background: #f5f5ec;
+    padding: 30px;
+    border-radius: 15px;
+}
+
+.contact-info p {
+    margin: 20px 0;
+    color: #52647d;
+}
+
+.contact-form label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: bold;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccd3dc;
+    border-radius: 7px;
+    outline: none;
+    font-size: 15px;
+}
+
+.contact-form textarea {
+    height: 120px;
+    resize: vertical;
+}
+
+/* FOOTER */
+footer {
+    background: linear-gradient(110deg, #080b16, #06418f);
+    color: white;
+    padding: 35px 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+footer h2 {
+    color: #8de7df;
+    margin-bottom: 8px;
+}
+
+footer p {
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+footer a {
+    color: #8de7df;
+    text-decoration: none;
+}
+
+/* MOBILE RESPONSIVE */
+@media(max-width: 768px) {
+
+    nav {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    nav a {
+        font-size: 13px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 55px;
+        padding: 60px 5%;
+    }
+
+    .hero h1 {
+        font-size: 36px;
+    }
+
+    .profile {
+        margin: 0;
+        width: 190px;
+        height: 190px;
+    }
+
+    .welcome-cards,
+    .skills-grid,
+    .project-grid,
+    .contact-container {
+        grid-template-columns: 1fr;
+    }
+
+    footer {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <div class="logo">shivam.skills</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#achievements">Achievements</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<!-- HOME -->
+<section class="hero" id="home">
+
+    <div class="hero-content">
+        <div class="hello">HELLO, WORLD! 👋</div>
+
+        <h1>
+            I'm Shivam Negi,<br>
+            <span>a Student Developer.</span>
+        </h1>
+
+        <p>
+            I love coding, designing websites, exploring
+            technology, and turning creative ideas into
+            real projects.
+        </p>
+
+        <a href="#projects" class="btn">View My Projects ↗</a>
+        <a href="#about" class="btn btn-outline">About Me</a>
+    </div>
+
+    <div class="profile">
+        <img src="profile photo.jpeg" alt="My Photo">
+        <div class="tag">Future Coder ✨</div>
+    </div>
+
+
+</section>
+
+<!-- WELCOME -->
+<section class="welcome">
+
+    <h2 class="section-title">Welcome to My Portfolio</h2>
+
+    <p class="subtitle">
+        Here's a little look at what I learn and create.
+    </p>
+
+    <div class="welcome-cards">
+
+        <div class="card">
+            <div class="card-icon">🎓</div>
+            <h3>My Story</h3>
+            <p>Discover my interests, education, and goals.</p>
+            <a href="#about" class="btn">Know Me</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">💻</div>
+            <h3>My Work</h3>
+            <p>Explore websites, games, and creative projects.</p>
+            <a href="#projects" class="btn">Explore</a>
+        </div>
+
+        <div class="card">
+            <div class="card-icon">🏆</div>
+            <h3>My Achievements</h3>
+            <p>See my learning milestones and accomplishments.</p>
+            <a href="#achievements" class="btn">View More</a>
+        </div>
+
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+
+    <h2 class="section-title">About Me 👋</h2>
+
+    <p class="subtitle">
+        Get to know the person behind the projects.
+    </p>
+
+    <div class="about-box">
+
+        <h3>My Story</h3>
+
+        <p>
+            Hi! I'm Shivam Negi, a curious student who loves discovering
+            how technology works. I started learning coding because
+            I wanted to create my own websites and games.
+        </p>
+
+        <p>
+            I believe every mistake is an opportunity to learn.
+            My goal is to use creativity and technology to solve
+            real-world problems.
+        </p>
+
+        <h3>My Hobbies</h3>
+
+        <ul>
+            <li>📚 Reading books and learning new things</li>
+            <li>🎨 Drawing and designing</li>
+            <li>💻 Coding websites and games</li>
+            <li>⚽ Playing outdoor games</li>
+        </ul>
+
+        <h3>Quick Facts</h3>
+
+        <p>
+            🎓 Class: BTech CSE<br>
+            📍 City: gurgoan<br>
+            💡 Interest: technology<br>
+            🚀 Dream: Build an app<br>
+            🌱 Currently: Learning CSS
+        </p>
+
+        <a href="#skills" class="btn">Explore My Skills →</a>
+
+    </div>
+</section>
+
+<!-- SKILLS -->
+<section class="skills" id="skills">
+
+    <h2 class="section-title">My Skills 🚀</h2>
+
+    <p class="subtitle">
+        Skills I'm learning and practising every day.
+    </p>
+
+    <div class="skills-grid">
+
+        <div class="skill-card">
+            <h3>🌐 HTML</h3>
+            <p>Creating website structures.</p>
+            <div class="progress"><span style="width:85%"></span></div>
+        </div>
+
+        <div class="skill-card">
+            <h3>🎨 CSS</h3>
+            <p>Designing beautiful websites.</p>
+            <div class="progress"><span style="width:75%"></span></div>
+        </div>
+
+        <div class="skill-card">
+            <h3>📱 Flexbox</h3>
+            <p>Creating responsive layouts.</p>
+            <div class="progress"><span style="width:70%"></span></div>
+        </div>
+
+        <div class="skill-card">
+            <h3>🧠 Problem Solving</h3>
+            <p>Learning to solve coding problems.</p>
+            <div class="progress"><span style="width:65%"></span></div>
+        </div>
+
+    </div>
+</section>
+
+<!-- PROJECTS -->
+<section class="projects" id="projects">
+
+    <h2 class="section-title">My Projects 💻</h2>
+
+    <p class="subtitle">
+        Some creative things I have worked on.
+    </p>
+
+    <div class="project-grid">
+
+        <div class="project-card">
+            <div class="project-icon">🌐</div>
+            <div class="project-number">PROJECT 01</div>
+            <h3>My First Website</h3>
+            <p>A personal website created using HTML and CSS.</p>
+            <div class="tags">
+                <span>HTML</span>
+                <span>CSS</span>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-icon">🎮</div>
+            <div class="project-number">PROJECT 02</div>
+            <h3>Simple Game</h3>
+            <p>A fun beginner-friendly game project.</p>
+            <div class="tags">
+                <span>HTML</span>
+                <span>CSS</span>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-icon">🎨</div>
+            <div class="project-number">PROJECT 03</div>
+            <h3>Creative Design</h3>
+            <p>A creative design made with modern layouts.</p>
+            <div class="tags">
+                <span>Design</span>
+                <span>Creativity</span>
+            </div>
+        </div>
+
+        <div class="project-card">
+            <div class="project-icon">📚</div>
+            <div class="project-number">PROJECT 04</div>
+            <h3>Learning Project</h3>
+            <p>A collection of my coding experiments.</p>
+            <div class="tags">
+                <span>HTML</span>
+                <span>CSS</span>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section class="achievements" id="achievements">
+
+    <h2 class="section-title">My Achievements 🏆</h2>
+
+    <p class="subtitle">
+        Every small step is a big achievement.
+    </p>
+
+    <div class="achievement-card">
+        <h3>🎓 Started My Coding Journey</h3>
+        <p>Started learning website development and basic coding.</p>
+        <div class="milestone">MILESTONE 01</div>
+    </div>
+
+    <div class="achievement-card">
+        <h3>💻 Created My First Website</h3>
+        <p>Successfully created a personal website using HTML and CSS.</p>
+        <div class="milestone">MILESTONE 02</div>
+    </div>
+
+    <div class="achievement-card">
+        <h3>🚀 Learning New Technologies</h3>
+        <p>Continuously exploring new tools and technologies.</p>
+        <div class="milestone">MILESTONE 03</div>
+    </div>
+
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+
+    <h2 class="section-title">Contact Me 📩</h2>
+
+    <p class="subtitle">
+        Have an idea or want to connect? Send me a message.
+    </p>
+
+    <div class="contact-container">
+
+        <div class="contact-info">
+            <h3>Get In Touch</h3>
+
+            <p>📧 Email: negishivam2006@gmail.com</p>
+            <p>📍 Location: India</p>
+            <p>💻 Interest: Web Development</p>
+
+            <p>
+                I'm always excited to learn new things
+                and connect with creative people.
+            </p>
+        </div>
+
+        <form class="contact-form">
+
+            <h3>Send a Message</h3>
+
+            <label>Your Name</label>
+            <input type="text" placeholder="Enter your name" required>
+
+            <label>Your Email</label>
+            <input type="email" placeholder="Enter your email" required>
+
+            <label>Your Message</label>
+            <textarea placeholder="Write your message..." required></textarea>
+
+            <button type="submit" class="btn">Send Message →</button>
+
+        </form>
+
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+
+    <div>
+        <h2>shivam.dev</h2>
+        <p>Turning ideas into reality.</p>
+    </div>
+
+    <p>Made with 💗 using HTML & CSS | © 2026</p>
+
+    <a href="#home">Back to Top ↑</a>
+
+</footer>
+
+</body>
+</html>
